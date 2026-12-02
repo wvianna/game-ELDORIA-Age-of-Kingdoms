@@ -4,7 +4,8 @@ Referência compartilhada por todos os agentes. Documentos normativos do projeto
 
 - `docs/memorial.md` — prompt mestre (conceito, direção artística, sistemas, fases).
 - `docs/perfil-agents.md` — definição da equipe de agentes.
-- `images/` — referências visuais.
+- `handoff.md` — estado corrente para retomada entre sessões.
+- `images/` — referências visuais de direção artística. São **apenas** referência conceitual: nunca copiar, extrair ou redistribuir como asset do jogo.
 
 Em conflito, vale o `docs/memorial.md`; mudança de contrato exige aprovação do Game Director e atualização deste arquivo.
 
@@ -118,4 +119,5 @@ Tarefa concluída quando:
 - Não executar operação destrutiva (`reset --hard`, `checkout --`, `clean -fd`, force push).
 - Não commitar sem pedido explícito.
 - Verificar estado e diff antes de alterações amplas; não sobrescrever trabalho de outro agente.
+- Não versionar artefatos: `dist/`, `node_modules/`, `coverage/`, capturas de tela, relatórios de teste de navegador e logs. O `.gitignore` já cobre esses caminhos; script de QA é efêmero e fica fora do repositório.
 - O repositório ainda não é um repositório git; inicializar só quando solicitado.

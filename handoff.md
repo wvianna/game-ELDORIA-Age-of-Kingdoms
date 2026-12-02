@@ -39,6 +39,11 @@ seção 4. Não altere contrato de interface sem ADR e sem atualizar AGENTS.md.
 - Memória de heap e custo ms/tick no navegador.
 - Rotação/zoom com botão do meio, WASD e grupos de controle não foram exercitados no browser.
 
+**Não existe captura de tela versionada.** A evidência de render é textual: grafo de cena,
+`renderer.info`, contagem de pixels por classificação e efeito de ocultar grupos. O README
+não usa imagem por decisão do projeto; não adicione screenshots sem pedido explícito.
+`images/` contém apenas referências de direção artística e **nunca** vira asset do jogo.
+
 ---
 
 ## 2. Como rodar
@@ -170,6 +175,9 @@ Inverter `sync` e `render`, ou chamar `store.sync` a 60 Hz, é regressão de des
 - Coleta com ida/volta, construção com progresso, treino com fila, combate com counters.
 - IA com behavior tree + FSM tática, 3 dificuldades, percepção filtrada por fog.
 - HUD completo, minimapa, seleção/clique contextual, grupos, pausa, fim de partida.
+- `README.md` documenta requisitos, instalação, laço de jogo, controles, scripts, estrutura e
+  limitações — **sem imagens**, por decisão do projeto. Todo atalho listado foi conferido em
+  `src/ui/input/InputController.ts`; ao mudar binding, atualize o README no mesmo turno.
 - Detalhe por fase: `docs/progresso.md`.
 
 ---
@@ -242,8 +250,13 @@ Inverter `sync` e `render`, ou chamar `store.sync` a 60 Hz, é regressão de des
 - Terminal: disponível de forma intermitente entre sessões. Quando indisponível, `get_errors`
   cobre tipos, mas **não** substitui `npm test`.
 - Validação visual: skill `browser-automation` (Chromium + `--enable-unsafe-swiftshader`).
-  Scripts usados na última rodada ficaram em `/tmp/qa*.mjs` — são efêmeros, não versionados.
-  Recriar quando necessário.
+  Scripts usados nas rodadas de QA ficaram em `/tmp/qa*.mjs` e `/tmp/eldoria-step*.mjs` — são
+  efêmeros e **não** entram no repositório. Recrie quando precisar.
+- Artefatos proibidos no versionamento: `dist/`, `coverage/`, `test-results/`,
+  `playwright-report/`, `screenshots/`, `artifacts/`, logs e `.env*`. O `.gitignore` cobre
+  esses caminhos; não os comente para "commitar o necessário".
+- `images/` (9 arquivos `referencia*.jpeg`) é referência conceitual de direção artística:
+  não é asset, não é screenshot do jogo e não deve ser embutida no README.
 - Markdownlint acusa dezenas de avisos em `docs/memorial.md` e `docs/perfil-agents.md`:
   **pré-existentes e normativos, não corrigir**.
 - `npx tsc --noEmit` puro não resolve SFC `.vue`; o typecheck real é `npm run typecheck`

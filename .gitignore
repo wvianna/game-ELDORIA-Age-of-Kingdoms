@@ -1,6 +1,28 @@
+# Dependências e artefatos de build
 node_modules/
 dist/
 coverage/
-*.local
-.DS_Store
 .vite/
+*.tsbuildinfo
+
+# Logs e variáveis de ambiente
+*.log
+npm-debug.log*
+.env
+.env.*
+!.env.example
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Artefatos de teste de navegador (scripts de QA são efêmeros, ficam em /tmp)
+test-results/
+playwright-report/
+blob-report/
+.playwright/
+
+# Capturas e gravações locais de diagnóstico
+screenshots/
+artifacts/
