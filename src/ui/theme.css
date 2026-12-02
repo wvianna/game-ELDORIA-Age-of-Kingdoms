@@ -1,0 +1,79 @@
+/**
+ * Identidade do HUD: madeira escura, dourado envelhecido e pedra (memorial §4/§14).
+ * Sem imagem externa — molduras e textura são gradientes CSS.
+ */
+:root {
+  --eld-wood-950: #0f0b06;
+  --eld-wood-900: #171009;
+  --eld-wood-800: #221809;
+  --eld-wood-700: #2e2112;
+  --eld-stone-700: #3c352a;
+  --eld-stone-500: #5c5343;
+  --eld-gold-500: #b8943f;
+  --eld-gold-400: #d9b24a;
+  --eld-gold-300: #ecd28b;
+  --eld-parchment: #f0e2be;
+  --eld-text: #ece0c4;
+  --eld-text-dim: #bdb091;
+  --eld-danger: #e08a76;
+  --eld-ally: #9ad97f;
+  --eld-enemy: #e2735e;
+  --eld-focus: #f3dc9a;
+
+  --eld-font-display: Georgia, 'Times New Roman', 'Palatino Linotype', serif;
+  --eld-font-ui: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --eld-font-numeric: 'Consolas', 'Roboto Mono', ui-monospace, monospace;
+
+  --eld-panel-border: 1px solid var(--eld-gold-500);
+  --eld-panel-shadow: 0 0 0 1px rgb(0 0 0 / 55%), 0 8px 22px rgb(0 0 0 / 55%);
+  --eld-panel-bg: linear-gradient(180deg, rgb(36 26 14 / 94%), rgb(18 12 7 / 96%));
+}
+
+.eldoria-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  color: var(--eld-text);
+  font-family: var(--eld-font-ui);
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+
+.eldoria-hud *,
+.eldoria-hud *::before,
+.eldoria-hud *::after {
+  box-sizing: border-box;
+}
+
+.eldoria-hud button {
+  font-family: inherit;
+  color: var(--eld-text);
+}
+
+.eldoria-hud button:focus-visible,
+.eldoria-hud [tabindex]:focus-visible {
+  outline: 2px solid var(--eld-focus);
+  outline-offset: 2px;
+}
+
+.eld-panel {
+  background: var(--eld-panel-bg);
+  border: var(--eld-panel-border);
+  border-radius: 4px;
+  box-shadow: var(--eld-panel-shadow);
+  pointer-events: auto;
+}
+
+.eld-title {
+  font-family: var(--eld-font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--eld-gold-300);
+}
+
+.eld-numeric {
+  font-family: var(--eld-font-numeric);
+  font-variant-numeric: tabular-nums;
+}
